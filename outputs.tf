@@ -1,24 +1,25 @@
 output "vpc_id" {
-  description = "VPC ID"
-  value       = aws_vpc.main.id
+  value = module.network.vpc_id
 }
 
-output "subnet_id" {
-  description = "Public subnet ID"
-  value       = aws_subnet.public.id
+output "web_server_ids" {
+  value = {
+    for key, instance in aws_instance.web :
+    key => instance.id
+  }
 }
 
-output "instance_id" {
-  description = "EC2 instance ID"
-  value       = aws_instance.web.id
+output "web_server_ips" {
+  value = {
+    for key, instance in aws_instance.web :
+    key => instance.public_ip
+  }
 }
 
-output "public_ip" {
-  description = "EC2 public IP"
-  value       = aws_instance.web.public_ip
+output "web_urls" {
+  value = {
+    for key, instance in aws_instance.web :
+    key => "http://${instance.public_ip}"
+  }
 }
 
-output "website_url" {
-  description = "Website URL"
-  value       = "http://${aws_instance.web.public_ip}"
-}
